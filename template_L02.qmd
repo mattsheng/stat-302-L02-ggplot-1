@@ -65,6 +65,14 @@ load("data/blue_jays.rda")
 load("data/BA_degrees.rda")
 load("data/dow_jones_industrial.rda")
 
+# Read in the cdc dataset
+cdc <- read_delim(file = "data/cdc.txt", delim = "|") |>
+  mutate(
+    genhlth = factor(
+      genhlth,
+      levels = c("excellent", "very good","good", "fair", "poor")
+      )
+  )
 ```
 
 
